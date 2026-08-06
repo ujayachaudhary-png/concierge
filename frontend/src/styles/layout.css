@@ -1,0 +1,204 @@
+/* ============================================================
+   Layout & signature components
+   ============================================================ */
+
+.topbar {
+  background: var(--ground);
+  color: var(--paper);
+  border-bottom: 1px solid var(--line-dark);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  letter-spacing: 0.01em;
+}
+.brand-mark { color: var(--brass); font-size: 18px; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mist);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--paper); }
+
+.nav-links .role-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass);
+  border: 1px solid var(--brass-deep);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.page-body { flex: 1; background: var(--paper); padding: 40px 32px 64px; }
+.page-inner { max-width: 1080px; margin: 0 auto; }
+.page-header { margin-bottom: 32px; }
+.page-header p { color: var(--ink-soft); max-width: 60ch; line-height: 1.5; }
+
+/* --- Hero --- */
+.hero { background: var(--ground); color: var(--paper); position: relative; overflow: hidden; padding: 96px 32px 120px; }
+.hero-pattern { position: absolute; inset: 0; opacity: 0.5; pointer-events: none; }
+.hero-inner { max-width: 720px; margin: 0 auto; position: relative; text-align: center; }
+.hero h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.12; margin-bottom: 20px; }
+.hero .lede { color: var(--mist); font-size: 18px; line-height: 1.6; margin-bottom: 32px; }
+.hero-actions { display: flex; gap: 14px; justify-content: center; }
+
+/* --- Search toolbar --- */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.toolbar input[type="text"], .toolbar input[type="date"] {
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.toolbar input[type="text"] { flex: 1; min-width: 180px; }
+.toolbar select { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+
+/* --- Hotel grid --- */
+.hotel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.hotel-card { display: flex; flex-direction: column; gap: 10px; transition: box-shadow 150ms ease, transform 150ms ease; }
+.hotel-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.hotel-card .cat { font-family: var(--font-mono); font-size: 11px; color: var(--pine-deep); text-transform: uppercase; letter-spacing: 0.04em; }
+.hotel-card h3 { font-size: 20px; margin-bottom: 4px; }
+.hotel-card .desc { color: var(--ink-soft); font-size: 14px; line-height: 1.5; flex: 1; }
+.hotel-card .meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-soft); }
+.hotel-card .from-price { font-family: var(--font-mono); color: var(--brass-deep); font-weight: 700; }
+
+/* --- Hotel detail / rooms --- */
+.hotel-detail-header { background: var(--ground); color: var(--paper); padding: 48px 32px; }
+.hotel-detail-header .page-inner { text-align: left; }
+
+.room-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+.room-card .room-info h4 { font-size: 17px; margin-bottom: 4px; }
+.room-card .room-info p { margin: 0; color: var(--ink-soft); font-size: 14px; max-width: 44ch; }
+.room-card .room-price { text-align: right; white-space: nowrap; }
+.room-card .room-price .amount { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--brass-deep); }
+.room-card .room-price .unit { font-size: 12px; color: var(--ink-soft); }
+
+/* --- Signature element: booking ticket (boarding-pass / ledger receipt) --- */
+.ticket {
+  display: flex;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+.ticket-main { flex: 1; padding: 20px 24px; }
+.ticket-stub {
+  width: 140px;
+  background: var(--ground);
+  color: var(--paper);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+}
+.ticket-divider {
+  width: 0;
+  border-left: 2px dashed var(--line);
+  position: relative;
+}
+.ticket-divider::before, .ticket-divider::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--ground);
+  border-radius: 50%;
+  left: -8px;
+}
+.ticket-divider::before { top: -8px; }
+.ticket-divider::after { bottom: -8px; }
+
+.ticket-route { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.ticket-route .city { font-family: var(--font-display); font-size: 20px; }
+.ticket-route .arrow { color: var(--ink-soft); }
+.ticket-meta-row { display: flex; gap: 24px; margin-top: 12px; }
+.ticket-meta-row .label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+.ticket-meta-row .value { font-size: 15px; font-weight: 600; }
+
+.ticket-stub .code { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.03em; }
+.ticket-stub .stamp {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid var(--brass);
+  color: var(--brass);
+  padding: 4px 8px;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+}
+.ticket-stub .stamp.cancelled { border-color: var(--maroon); color: var(--maroon); }
+.ticket-stub .stamp.pending { border-color: var(--mist); color: var(--mist); }
+
+/* --- Dashboard --- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.stat-card { text-align: left; }
+.stat-card .value { font-family: var(--font-display); font-size: 32px; color: var(--brass-deep); }
+.stat-card .label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+
+.table-simple { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table-simple th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--line);
+}
+.table-simple td { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+
+/* --- Auth forms --- */
+.auth-shell { max-width: 400px; margin: 64px auto; }
+.auth-shell h1 { text-align: center; margin-bottom: 8px; }
+.auth-shell .sub { text-align: center; color: var(--ink-soft); margin-bottom: 28px; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .topbar { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .page-body { padding: 24px 16px 48px; }
+  .hero { padding: 64px 16px 80px; }
+  .ticket { flex-direction: column; }
+  .ticket-stub { width: auto; flex-direction: row; justify-content: space-between; }
+  .ticket-divider { display: none; }
+  .room-card { flex-direction: column; align-items: flex-start; }
+  .room-card .room-price { text-align: left; }
+}

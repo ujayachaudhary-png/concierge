@@ -1,0 +1,86 @@
+// Concierge — Prisma schema
+// Database: PostgreSQL
+// ORM note: the project brief specifies a Django ORM, which is Python-only and
+// incompatible with a Node.js backend. Prisma is used here as the Node-native
+// equivalent — schema-first models, migrations, and type-safe queries, playing
+// the same role Django ORM plays in a Django/Python stack.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum RoomType {
+  SINGLE
+  DOUBLE
+  SUITE
+  DELUXE
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(CUSTOMER)
+  createdAt    DateTime  @default(now())
+
+  bookings     Booking[]
+}
+
+model Hotel {
+  id          Int      @id @default(autoincrement())
+  name        String
+  city        String
+  address     String
+  description String
+  createdAt   DateTime @default(now())
+
+  rooms       Room[]
+}
+
+model Room {
+  id            Int      @id @default(autoincrement())
+  roomNumber    String
+  type          RoomType @default(SINGLE)
+  pricePerNight Float
+  capacity      Int      @default(1)
+  description   String
+
+  hotel         Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  hotelId       Int
+
+  bookings      Booking[]
+}
+
+model Booking {
+  id            Int           @id @default(autoincrement())
+  checkIn       DateTime
+  checkOut      DateTime
+  guests        Int           @default(1)
+  totalPrice    Float
+  status        BookingStatus @default(CONFIRMED)
+  confirmationCode String     @unique
+  createdAt     DateTime      @default(now())
+
+  user          User          @relation(fields: [userId], references: [id])
+  userId        Int
+  room          Room          @relation(fields: [roomId], references: [id])
+  roomId        Int
+}
